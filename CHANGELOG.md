@@ -6,6 +6,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ## [Não lançado]
 
 ### Adicionado
+- `documentos/manuais/tm-smart/imagens/diagrama-placa.png`: como a placa do TM-Smart funciona (foto com as partes numeradas e caminho do sinal em blocos), gerado por `diagrama_placa.py`.
 - `documentos/manuais/tm-smart/imagens/diagrama-ligacao.png`: diagrama de ligação do TM-Smart com a régua na ordem física da placa (gerado por `diagrama_ligacao.py`).
 - Estrutura inicial do repositório: README, CLAUDE.md, CONTRIBUTING, CHANGELOG, `docs/` e template de PR.
 - `docs/empresa.md` com informações públicas da Techmeter (produtos, serviços, mercados, contato).
