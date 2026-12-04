@@ -31,7 +31,7 @@ Ver [`docs/empresa.md`](docs/empresa.md).
 │   └── eletromagnetico/desenhos/  # Desenhos-fonte e gerador das figuras do manual
 ├── modelos-3d/               # Modelos 3D interativos de produtos (configurador de cores)
 ├── campanhas/                # Peças de campanha para redes sociais
-├── midia/                    # Fotos de produtos (originais e tratadas) e simulações internas
+├── midia/                    # Fotos de produtos (originais e tratadas), diagramas e simulações internas
 ├── projetos/
 │   └── geo/                  # Projeto GEO — Otimização para Mecanismos Generativos
 │       ├── README.md         # Plano, frentes, KPIs e cronograma de 90 dias
