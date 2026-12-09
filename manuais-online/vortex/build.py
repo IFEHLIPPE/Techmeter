@@ -49,8 +49,8 @@ M, S, Z = tecla("M"), tecla("S"), tecla("Z")
 # ---------------------------------------------------------------- capítulos
 def cap_conheca():
     return f"""
-<p>O medidor vórtex mede a <b>vazão de líquidos, gases e vapor</b>. Dentro do tubo há uma barra (corpo de geração) que forma
-redemoinhos alternados dos dois lados, um atrás do outro. Quanto maior a velocidade do fluido, mais redemoinhos por segundo.
+<p>O medidor vórtex mede a <b>vazão de líquidos, gases e vapor</b>. Dentro do tubo há um prisma (corpo de geração) que gera
+vórtices alternados dos dois lados, um atrás do outro. Quanto maior a velocidade do fluido, mais vórtices por segundo.
 Um sensor piezoelétrico, que <b>não toca o fluido</b>, conta esses redemoinhos e o conversor transforma a contagem em vazão.</p>
 <ul>
   <li><b>Sem partes móveis:</b> não tem rotor nem engrenagem para desgastar.</li>
@@ -64,7 +64,7 @@ Um sensor piezoelétrico, que <b>não toca o fluido</b>, conta esses redemoinhos
 <ul>
   <li><b>Sensor:</b> corpo flangeado em aço inox, haste e caixa de ligação. Pode vir com <b>transdutor de pressão</b> montado no corpo, para compensação.</li>
   <li><b>Conversor remoto:</b> display de cristal líquido e três teclas ({M} {S} {Z}), com suporte para parede ou tubo.</li>
-  <li><b>Cabo</b> de ligação entre sensor e conversor. Comprimento padrão: {V("confirmar o comprimento do cabo fornecido e a distância máxima")}.</li>
+  <li><b>Cabo</b> de ligação entre sensor e conversor. Comprimento padrão: <b>10 metros</b>.</li>
 </ul>"""
 
 

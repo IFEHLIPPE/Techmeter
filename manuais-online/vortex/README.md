@@ -25,7 +25,7 @@ Manual para o cliente abrir pelo **QR code colado no equipamento**, no mesmo pad
 
 - Alimentação: 12-24 Vcc ou 12-32 Vcc (o manual 2023 cita os dois; a caixa diz 24 Vcc).
 - Ligação da saída 4-20 mA a 2 fios e ordem real da régua de bornes no conversor remoto.
-- Cabo entre sensor e conversor: bornes, cores, comprimento padrão e distância máxima.
+- Cabo entre sensor e conversor: bornes e cores (comprimento padrão 10 m, confirmado pelo Felippe em 2026-12-09).
 - Posição dos bornes T+ / T− (PT1000) no conversor remoto.
 - Tabela de codificação do modelo (TMVZ-R-1-5-500-Z-300).
 - Material do corpo (1Cr18Ni9Ti x inox 304), limite inferior da versão 350 °C, pressão "64 MPa" (provável 6,4).
