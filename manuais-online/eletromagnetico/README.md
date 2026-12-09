@@ -32,8 +32,9 @@ Se mudar o configurador, rode `python3 modelos-3d/gerar_site.py` antes deste bui
 - `qrcodes/<modelo>-qr.svg` / `.png`: só o QR, para usar em outras artes.
 - `qrcodes/lista-manuais-*`: QR e etiqueta da página com a lista de todos os modelos (para catálogo, balcão, proposta).
 - **O endereço do QR não pode mudar depois de impresso.** O QR aponta para `url_base` em `modelos.json` + `/<modelo>/`
-  (endereço curto, um por produto, sem categoria no caminho). `url_base` ainda é o provisório `https://tm-el-3d.pages.dev`:
-  troque pelo endereço do projeto novo do Cloudflare Pages e gere de novo **antes** de imprimir.
+  (endereço curto, um por produto, sem categoria no caminho). Endereço atual: `https://techmeter-produtos.pages.dev`
+  (projeto Cloudflare Pages `techmeter-produtos`, branch `main`, pasta `site`). Se um dia mudar para domínio próprio, o endereço antigo
+  precisa continuar redirecionando, porque os QR impressos apontam para ele.
 
 ## Desenhos
 

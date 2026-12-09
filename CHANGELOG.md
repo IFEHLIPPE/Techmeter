@@ -7,6 +7,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Alterado
 - `site/`: manuais online em endereço curto por produto (`/tm-el-integrado/` etc.), arquivos comuns em `site/a/`, configurador 3D em `/3d/` e lista de produtos na página inicial. `site/_redirects` leva os endereços antigos `/manual/eletromagnetico/...` para os novos.
+- QR codes e etiquetas do TM-EL agora apontam para `https://techmeter-produtos.pages.dev/<modelo>/`.
 
 ### Adicionado
 - `cerebro/`: pacote para o projeto "Cérebro Techmeter" no Claude, com instruções, guia de marca, produtos e passo a passo.
