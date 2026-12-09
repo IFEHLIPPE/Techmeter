@@ -6,6 +6,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ## [Não lançado]
 
 ### Adicionado
+- `cerebro/`: pacote para o projeto "Cérebro Techmeter" no Claude, com instruções, guia de marca, produtos e passo a passo.
 - `midia/fotos-produtos/2026-11-tm-smart/tm-smart-nova-*`: imagem do TM-Smart com a membrana nova, sem fundo (original e quadrado 1000 px para sistemas).
 - `documentos/manuais/tm-smart/tm-smart-radar-ligacao-A4.pdf`: folha de ligação TM-Smart + radar (feita no Figma) ajustada para A4, sem mudar o conteúdo, e versão `-impressao` com margem de 6 mm para impressora sem borda infinita.
 - `midia/diagramas/fontes-de-tensao-1920x1080.png`: símbolos de fonte de tensão e bateria redesenhados em 1920×1080.
