@@ -15,3 +15,5 @@
 | 2026-11-19 | Manual online com um QR code por modelo; senhas do conversor não ficam públicas | Cliente acessa só o manual do seu modelo; senha é passada pelo suporte |
 | 2026-11-19 | A `main` é atualizada junto com a branch de trabalho sempre que o site (`site/`) muda | O Cloudflare Pages publica a `main`; autorizado pelo Felippe |
 | 2026-11-19 | No manual online, o 3D aparece só para visualizar (cores padrão, sem painel) | Cliente precisa ver o equipamento; troca de cor é ferramenta de venda |
+| 2026-12-09 | Manuais e catálogos online em endereço curto por produto (`/<produto>/`), sem categoria no caminho; uma página por produto | QR menor e link que não quebra se a linha mudar; endereços antigos redirecionam |
+| 2026-12-09 | QR codes novos num projeto Cloudflare Pages com nome neutro (`.pages.dev`), não no `tm-el-3d` | Decisão do Felippe; domínio próprio fica para depois, com redirecionamento |

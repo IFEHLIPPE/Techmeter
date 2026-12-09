@@ -6,16 +6,19 @@ botão de WhatsApp do suporte e PDF para baixar.
 
 | Modelo | Página publicada |
 |---|---|
-| TM-EL Flangeado · conversor integrado | `/manual/eletromagnetico/tm-el-integrado/` |
-| TM-EL Flangeado · conversor remoto | `/manual/eletromagnetico/tm-el-remoto/` |
-| TMTC Tri-Clamp (sanitário) | `/manual/eletromagnetico/tmtc-sanitario/` |
-| TMWF Wafer | `/manual/eletromagnetico/tmwf-wafer/` |
+| TM-EL Flangeado · conversor integrado | `/tm-el-integrado/` |
+| TM-EL Flangeado · conversor remoto | `/tm-el-remoto/` |
+| TMTC Tri-Clamp (sanitário) | `/tmtc-sanitario/` |
+| TMWF Wafer | `/tmwf-wafer/` |
 
 ## Como atualizar
 
 1. Edite o conteúdo em `build.py` (capítulos) ou os modelos em `modelos.json`.
 2. Rode: `python3 manuais-online/eletromagnetico/build.py` (precisa de `qrcode[pil]` e Chromium).
-3. O resultado vai para `site/manual/eletromagnetico/` (publicado pelo Cloudflare Pages) e os QR codes para `qrcodes/`.
+3. O resultado vai para `site/<modelo>/` (CSS, fontes e imagens em `site/a/`, lista de produtos em `site/index.html`) e os QR codes para `qrcodes/`.
+   Enquanto o endereço novo não estiver confirmado, rode com `--sem-qr` para não gerar QR com endereço provisório.
+
+Endereços antigos (`/manual/eletromagnetico/...`) redirecionam para os novos pelo `site/_redirects`.
 
 ## Modelo 3D
 
@@ -28,9 +31,9 @@ Se mudar o configurador, rode `python3 modelos-3d/gerar_site.py` antes deste bui
 - `qrcodes/<modelo>-etiqueta.png`: etiqueta 60 × 40 mm (300 dpi) pronta para imprimir.
 - `qrcodes/<modelo>-qr.svg` / `.png`: só o QR, para usar em outras artes.
 - `qrcodes/lista-manuais-*`: QR e etiqueta da página com a lista de todos os modelos (para catálogo, balcão, proposta).
-- **O endereço do QR não pode mudar depois de impresso.** Hoje ele aponta para `url_base` em `modelos.json`
-  (`https://tm-el-3d.pages.dev`). Se for usar um domínio próprio (ex.: `manual.techmeter.com.br`),
-  troque `url_base` e gere de novo **antes** de imprimir.
+- **O endereço do QR não pode mudar depois de impresso.** O QR aponta para `url_base` em `modelos.json` + `/<modelo>/`
+  (endereço curto, um por produto, sem categoria no caminho). `url_base` ainda é o provisório `https://tm-el-3d.pages.dev`:
+  troque pelo endereço do projeto novo do Cloudflare Pages e gere de novo **antes** de imprimir.
 
 ## Desenhos
 

@@ -1,0 +1,3 @@
+# Endereços antigos (antes de 2026-12) -> endereços curtos por produto
+/manual/eletromagnetico/  /  301
+/manual/eletromagnetico/*  /:splat  301

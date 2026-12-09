@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera a pasta `site/` (publicada no Cloudflare Pages) a partir do configurador 3D.
+"""Gera `site/3d/` (publicada no Cloudflare Pages) a partir do configurador 3D.
 
 Uso:
     python3 modelos-3d/gerar_site.py
@@ -25,7 +25,7 @@ pagina = f"""<!doctype html>
 </body>
 </html>
 """
-destino = RAIZ / "site"
-destino.mkdir(exist_ok=True)
+destino = RAIZ / "site" / "3d"
+destino.mkdir(parents=True, exist_ok=True)
 (destino / "index.html").write_text(pagina, encoding="utf-8")
 print("Gerado:", destino / "index.html")

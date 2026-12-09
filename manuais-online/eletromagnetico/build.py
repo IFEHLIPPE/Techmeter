@@ -4,9 +4,12 @@
 Uso:
     python3 manuais-online/eletromagnetico/build.py            # páginas + PDFs + QR codes
     python3 manuais-online/eletromagnetico/build.py --sem-pdf  # mais rápido, sem PDFs
+    python3 manuais-online/eletromagnetico/build.py --sem-qr   # não gera QR codes (use enquanto url_base não for o definitivo)
 
 Saída:
-    site/manual/eletromagnetico/<modelo>/index.html (+ manual-<modelo>.pdf)  -> publicado no Cloudflare Pages
+    site/<modelo>/index.html (+ manual-<modelo>.pdf)  -> publicado no Cloudflare Pages (endereço curto, um por produto)
+    site/a/                                            -> CSS, JS, fontes e imagens compartilhados
+    site/index.html                                    -> lista de produtos
     manuais-online/eletromagnetico/qrcodes/                                  -> QR codes e etiquetas para imprimir
 
 Fonte técnica: "Manual Eletromagnético KF – 2022" (Techmeter). Conteúdo resumido para o cliente:
@@ -19,7 +22,8 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[1]
 CFG = json.loads((AQUI / "modelos.json").read_text(encoding="utf-8"))
-SAIDA = RAIZ / "site" / CFG["caminho"]
+SAIDA = RAIZ / "site"
+ASSETS = SAIDA / "a"
 CHROME = "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
 
 ZAP = "5511976435939"
@@ -66,8 +70,8 @@ def tabela(cab, linhas, classes=None):
 def fig(img, legenda, largura=None):
     w = f' style="width:{largura}"' if largura else ""
     alt = html.escape(re.sub("<[^>]+>", "", legenda))
-    return (f'<figure class="fig"><a href="../img/{img}" target="_blank" title="Abrir a figura ampliada">'
-            f'<img src="../img/{img}" alt="{alt}" loading="lazy"{w}></a><figcaption>{legenda}</figcaption></figure>')
+    return (f'<figure class="fig"><a href="../a/img/{img}" target="_blank" title="Abrir a figura ampliada">'
+            f'<img src="../a/img/{img}" alt="{alt}" loading="lazy"{w}></a><figcaption>{legenda}</figcaption></figure>')
 
 
 # ---------------------------------------------------------------- capítulos
@@ -83,14 +87,14 @@ VERSOES = [
 
 def cap_conheca(m):
     cards = "".join(
-        f'<figure class="versao"><a href="../img/{img}" target="_blank" title="Abrir a foto ampliada">'
-        f'<img src="../img/{img}" alt="Medidor eletromagnético Techmeter, versão {html.escape(t)}" loading="lazy"></a>'
+        f'<figure class="versao"><a href="../a/img/{img}" target="_blank" title="Abrir a foto ampliada">'
+        f'<img src="../a/img/{img}" alt="Medidor eletromagnético Techmeter, versão {html.escape(t)}" loading="lazy"></a>'
         f'<figcaption><b>{t}</b>{d}</figcaption></figure>' for img, t, d in VERSOES)
     remoto = ("<p>Neste modelo o conversor é <b>remoto</b>: fica separado do sensor e é ligado a ele por cabo.</p>"
               if m["conversor"] == "quadrado" else "")
     gal = ""
     if m["galeria"]:
-        gal = '<div class="galeria">' + "".join(f'<img src="../img/{g}" alt="Foto do equipamento" loading="lazy">' for g in m["galeria"]) + "</div>"
+        gal = '<div class="galeria">' + "".join(f'<img src="../a/img/{g}" alt="Foto do equipamento" loading="lazy">' for g in m["galeria"]) + "</div>"
     return f"""
 <p>O medidor eletromagnético mede a <b>vazão de líquidos condutivos</b> (água, efluentes, polpas, químicos) com base na lei de Faraday. Ele <b>não tem partes móveis</b> e não restringe a passagem do fluido, por isso quase não causa perda de carga e exige pouca manutenção.</p>
 <h3>Versões</h3>
@@ -387,14 +391,14 @@ def pagina(m, base_url):
     secoes = "".join(f'<section class="cap" id="{i}"><h2><b>{n}</b>{t}</h2><div class="corpo">{c}</div></section>' for n, (i, t, c) in enumerate(caps, 1))
     if m["conversor"] == "redondo":
         secoes = teclas_reais(secoes)
-    foto = (f'<img src="../img/{m["foto"]}" alt="{html.escape(m["nome"])}">' if m["foto"]
+    foto = (f'<img src="../a/img/{m["foto"]}" alt="{html.escape(m["nome"])}">' if m["foto"]
             else '<div class="placeholder">Foto em breve</div>')
     msg = f"Olá! Preciso de suporte com o medidor eletromagnético {m['curto']}."
     a3d = f'<a href="#ver-3d">{I_3D}Ver em 3D</a>' if m["modelo_3d"] else ""
-    v3d = ('<div class="v3d so-tela" id="ver-3d"><iframe src="../../../index.html?visualizar" loading="lazy" '
+    v3d = ('<div class="v3d so-tela" id="ver-3d"><iframe src="../3d/index.html?visualizar" loading="lazy" '
            'title="Modelo 3D do medidor. Arraste para girar."></iframe>'
            '<p>Modelo 3D ilustrativo. Arraste para girar.</p></div>') if m["modelo_3d"] else ""
-    url = f"{base_url}/{CFG['caminho']}/{m['slug']}/"
+    url = f"{base_url}/{m['slug']}/"
     return f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -403,9 +407,9 @@ def pagina(m, base_url):
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#14204a">
 <meta name="color-scheme" content="light">
-<link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="../a/estilo.css">
 </head><body>
-<header class="topo"><img src="../img/logo-techmeter.png" alt="TechMeter"><div class="t">Manual do produto<small>{html.escape(m['curto'])}</small></div><button type="button" id="ir-indice">Índice</button></header>
+<header class="topo"><img src="../a/img/logo-techmeter.png" alt="TechMeter"><div class="t">Manual do produto<small>{html.escape(m['curto'])}</small></div><button type="button" id="ir-indice">Índice</button></header>
 <main class="pagina">
   <div class="capa">
     <div><div class="eyebrow">Medidor de vazão eletromagnético</div><h1>{html.escape(m['nome'])}</h1><p>{html.escape(m['resumo'])}</p></div>
@@ -423,23 +427,23 @@ def pagina(m, base_url):
   {secoes}
   <footer class="rodape"><b>Techmeter</b> · K&amp;K do Brasil Ltda. · Rua Pedrália, 70 – Vila Gumercindo – São Paulo/SP<br>{CONTATO['site']} · {CONTATO['vendas']}<br><a href="../">Ver outros modelos</a></footer>
 </main>
-<script src="../app.js"></script>
+<script src="../a/app.js"></script>
 </body></html>"""
 
 
 def pagina_inicial(base_url):
     def card(m):
-        img = f'<img src="img/{m["foto"]}" alt="">' if m["foto"] else "<div></div>"
+        img = f'<img src="a/img/{m["foto"]}" alt="">' if m["foto"] else "<div></div>"
         return f'<a class="modelo" href="{m["slug"]}/">{img}<div><b>{html.escape(m["curto"])}</b>{html.escape(m["resumo"])}</div></a>'
     cards = "".join(card(m) for m in CFG["modelos"])
     return f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Manuais · Medidor eletromagnético · Techmeter</title><meta name="theme-color" content="#14204a">
 <meta name="color-scheme" content="light">
-<link rel="stylesheet" href="estilo.css">
-<style>@font-face{{font-family:Lato;src:url(fontes/Lato-Regular.ttf)}}@font-face{{font-family:Lato;font-weight:700;src:url(fontes/Lato-Bold.ttf)}}@font-face{{font-family:Montserrat;font-weight:100 900;src:url("fontes/Montserrat[wght].ttf")}}</style>
+<link rel="stylesheet" href="a/estilo.css">
+<style>@font-face{{font-family:Lato;src:url(a/fontes/Lato-Regular.ttf)}}@font-face{{font-family:Lato;font-weight:700;src:url(a/fontes/Lato-Bold.ttf)}}@font-face{{font-family:Montserrat;font-weight:100 900;src:url("a/fontes/Montserrat[wght].ttf")}}</style>
 </head><body>
-<header class="topo"><img src="img/logo-techmeter.png" alt="TechMeter"><div class="t">Manuais do produto<small>Medidor de vazão eletromagnético</small></div></header>
+<header class="topo"><img src="a/img/logo-techmeter.png" alt="TechMeter"><div class="t">Manuais do produto<small>Medidor de vazão eletromagnético</small></div></header>
 <main class="pagina">
   <h1 style="font:800 24px Montserrat;color:var(--ink);margin:6px 0 4px">Escolha o seu modelo</h1>
   <p style="color:var(--soft)">O modelo está na plaqueta do equipamento e na etiqueta do QR code.</p>
@@ -458,10 +462,10 @@ def qrcodes(base_url):
         f = ImageFont.truetype(str(F / "Montserrat[wght].ttf"), s); f.set_variation_by_axes([800]); return f
     fl = lambda s: ImageFont.truetype(str(F / "Lato-Regular.ttf"), s)
     logo = Image.open(AQUI / "img/logo-techmeter.png").convert("RGBA")
-    itens = [(m["slug"], f"{base_url}/{CFG['caminho']}/{m['slug']}/", m["curto"].split(" ", 1), ("MANUAL DO", "PRODUTO"))
+    itens = [(m["slug"], f"{base_url}/{m['slug']}/", m["curto"].split(" ", 1), ("MANUAL DO", "PRODUTO"))
              for m in CFG["modelos"]]
     # página com a lista de todos os modelos
-    itens.append(("lista-manuais", f"{base_url}/{CFG['caminho']}/", ["Eletromagnéticos", "Todos os modelos"], ("MANUAIS", "TECHMETER")))
+    itens.append(("lista-manuais", f"{base_url}/", ["Eletromagnéticos", "Todos os modelos"], ("MANUAIS", "TECHMETER")))
     for slug, url, linhas, titulo in itens:
         qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=2, box_size=20)
         qr.add_data(url); qr.make(fit=True)
@@ -490,24 +494,26 @@ def qrcodes(base_url):
 
 def main():
     base_url = CFG["url_base"].rstrip("/")
-    if SAIDA.exists(): shutil.rmtree(SAIDA)
-    (SAIDA / "img").mkdir(parents=True)
-    shutil.copytree(RAIZ / "modelos/manual-tecnico/assets/fontes", SAIDA / "fontes")
-    for f in (AQUI / "img").iterdir(): shutil.copy(f, SAIDA / "img" / f.name)
-    shutil.copy(RAIZ / "modelos/manual-tecnico/assets/logo-techmeter.png", SAIDA / "img/logo-techmeter.png")
+    if ASSETS.exists(): shutil.rmtree(ASSETS)
+    (ASSETS / "img").mkdir(parents=True)
+    shutil.copytree(RAIZ / "modelos/manual-tecnico/assets/fontes", ASSETS / "fontes")
+    for f in (AQUI / "img").iterdir(): shutil.copy(f, ASSETS / "img" / f.name)
+    shutil.copy(RAIZ / "modelos/manual-tecnico/assets/logo-techmeter.png", ASSETS / "img/logo-techmeter.png")
     shutil.copy(RAIZ / "modelos/manual-tecnico/assets/logo-techmeter.png", AQUI / "img/logo-techmeter.png")
-    shutil.copy(AQUI / "estilo.css", SAIDA / "estilo.css"); shutil.copy(AQUI / "app.js", SAIDA / "app.js")
+    shutil.copy(AQUI / "estilo.css", ASSETS / "estilo.css"); shutil.copy(AQUI / "app.js", ASSETS / "app.js")
     (SAIDA / "index.html").write_text(pagina_inicial(base_url), encoding="utf-8")
     for m in CFG["modelos"]:
-        p = SAIDA / m["slug"]; p.mkdir()
+        p = SAIDA / m["slug"]
+        if p.exists(): shutil.rmtree(p)
+        p.mkdir()
         (p / "index.html").write_text(pagina(m, base_url), encoding="utf-8")
         if "--sem-pdf" not in sys.argv and Path(CHROME).exists():
             subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
                             "--allow-file-access-from-files", f"--print-to-pdf={p / ('manual-' + m['slug'] + '.pdf')}",
                             (p / "index.html").as_uri()], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=180)
         print("ok", m["slug"])
-    qrcodes(base_url)
-
+    if "--sem-qr" not in sys.argv:
+        qrcodes(base_url)
 
 if __name__ == "__main__":
     main()
