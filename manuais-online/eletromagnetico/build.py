@@ -431,41 +431,22 @@ def pagina(m, base_url):
 </body></html>"""
 
 
-def pagina_inicial(base_url):
-    def card(m):
-        img = f'<img src="a/img/{m["foto"]}" alt="">' if m["foto"] else "<div></div>"
-        return f'<a class="modelo" href="{m["slug"]}/">{img}<div><b>{html.escape(m["curto"])}</b>{html.escape(m["resumo"])}</div></a>'
-    cards = "".join(card(m) for m in CFG["modelos"])
-    return f"""<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Manuais · Medidor eletromagnético · Techmeter</title><meta name="theme-color" content="#14204a">
-<meta name="color-scheme" content="light">
-<link rel="stylesheet" href="a/estilo.css">
-<style>@font-face{{font-family:Lato;src:url(a/fontes/Lato-Regular.ttf)}}@font-face{{font-family:Lato;font-weight:700;src:url(a/fontes/Lato-Bold.ttf)}}@font-face{{font-family:Montserrat;font-weight:100 900;src:url("a/fontes/Montserrat[wght].ttf")}}</style>
-</head><body>
-<header class="topo"><img src="a/img/logo-techmeter.png" alt="TechMeter"><div class="t">Manuais do produto<small>Medidor de vazão eletromagnético</small></div></header>
-<main class="pagina">
-  <h1 style="font:800 24px Montserrat;color:var(--ink);margin:6px 0 4px">Escolha o seu modelo</h1>
-  <p style="color:var(--soft)">O modelo está na plaqueta do equipamento e na etiqueta do QR code.</p>
-  <div class="modelos">{cards}</div>
-  <footer class="rodape"><b>Techmeter</b> · {CONTATO['site']} · WhatsApp {CONTATO['zap']}</footer>
-</main></body></html>"""
-
-
 # ---------------------------------------------------------------- QR codes
-def qrcodes(base_url):
+def qrcodes(base_url, itens=None, dest=None):
+    """itens: lista de (slug, url, linhas, titulo). Sem itens, gera os do eletromagnético + lista de produtos."""
     import qrcode, qrcode.image.svg
     from PIL import Image, ImageDraw, ImageFont
-    dest = AQUI / "qrcodes"; dest.mkdir(exist_ok=True)
+    dest = dest or AQUI / "qrcodes"; dest.mkdir(exist_ok=True)
     F = RAIZ / "modelos/manual-tecnico/assets/fontes"
     def fb(s):
         f = ImageFont.truetype(str(F / "Montserrat[wght].ttf"), s); f.set_variation_by_axes([800]); return f
     fl = lambda s: ImageFont.truetype(str(F / "Lato-Regular.ttf"), s)
     logo = Image.open(AQUI / "img/logo-techmeter.png").convert("RGBA")
-    itens = [(m["slug"], f"{base_url}/{m['slug']}/", m["curto"].split(" ", 1), ("MANUAL DO", "PRODUTO"))
-             for m in CFG["modelos"]]
-    # página com a lista de todos os modelos
-    itens.append(("lista-manuais", f"{base_url}/", ["Eletromagnéticos", "Todos os modelos"], ("MANUAIS", "TECHMETER")))
+    if itens is None:
+        itens = [(m["slug"], f"{base_url}/{m['slug']}/", m["curto"].split(" ", 1), ("MANUAL DO", "PRODUTO"))
+                 for m in CFG["modelos"]]
+        # página com a lista de todos os produtos
+        itens.append(("lista-manuais", f"{base_url}/", ["Todos os", "produtos"], ("MANUAIS", "TECHMETER")))
     for slug, url, linhas, titulo in itens:
         qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=2, box_size=20)
         qr.add_data(url); qr.make(fit=True)
@@ -494,14 +475,14 @@ def qrcodes(base_url):
 
 def main():
     base_url = CFG["url_base"].rstrip("/")
-    if ASSETS.exists(): shutil.rmtree(ASSETS)
-    (ASSETS / "img").mkdir(parents=True)
-    shutil.copytree(RAIZ / "modelos/manual-tecnico/assets/fontes", ASSETS / "fontes")
+    # site/a/ é compartilhado com as outras linhas (vortex/...): só sobrescreve, não apaga
+    (ASSETS / "img").mkdir(parents=True, exist_ok=True)
+    shutil.copytree(RAIZ / "modelos/manual-tecnico/assets/fontes", ASSETS / "fontes", dirs_exist_ok=True)
     for f in (AQUI / "img").iterdir(): shutil.copy(f, ASSETS / "img" / f.name)
     shutil.copy(RAIZ / "modelos/manual-tecnico/assets/logo-techmeter.png", ASSETS / "img/logo-techmeter.png")
     shutil.copy(RAIZ / "modelos/manual-tecnico/assets/logo-techmeter.png", AQUI / "img/logo-techmeter.png")
     shutil.copy(AQUI / "estilo.css", ASSETS / "estilo.css"); shutil.copy(AQUI / "app.js", ASSETS / "app.js")
-    (SAIDA / "index.html").write_text(pagina_inicial(base_url), encoding="utf-8")
+    sys.path.insert(0, str(AQUI.parent)); import indice; indice.gerar()
     for m in CFG["modelos"]:
         p = SAIDA / m["slug"]
         if p.exists(): shutil.rmtree(p)

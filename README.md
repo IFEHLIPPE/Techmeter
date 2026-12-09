@@ -29,6 +29,9 @@ Ver [`docs/empresa.md`](docs/empresa.md).
 ├── site/                     # Página pública (Cloudflare Pages): /<produto>/ por QR, /3d/, /a/ (arquivos comuns)
 ├── cerebro/                  # Pacote para o projeto "Cérebro Techmeter" no Claude (instruções, marca, produtos)
 ├── manuais-online/           # Manuais online por QR code (gera páginas em site/<produto>/)
+│   ├── eletromagnetico/      # TM-EL, TMTC, TMWF
+│   ├── vortex/               # TMVZ remoto
+│   └── indice.py             # lista de produtos (site/index.html)
 │   └── eletromagnetico/desenhos/  # Desenhos-fonte e gerador das figuras do manual
 ├── modelos-3d/               # Modelos 3D interativos de produtos (configurador de cores)
 ├── campanhas/                # Peças de campanha para redes sociais
