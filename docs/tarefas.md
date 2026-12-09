@@ -24,6 +24,8 @@ Legenda: 🔲 a fazer · 🔄 em andamento · ✅ concluída
 - 🔄 Completar `docs/empresa.md` (missão, clientes, contatos)
 
 ## A fazer
+- 🔲 **Cérebro Techmeter:** criar o projeto no Claude com o pacote de `cerebro/` (Felippe)
+- 🔄 **Catálogos online (QR):** endereço curto por produto já no site (`/<produto>/`). QR do TM-EL apontando para `techmeter-produtos.pages.dev`. Falta: página do vórtex TMVZ remoto aguardando o catálogo.
 - 🔲 **Manual radar 80G:** resolver os VALIDAR (versão RS485, cores A/B, alimentação 18-28 x 14-28 V, app iOS, unidade dos registradores, sinal do deslocamento)
 - 🔲 **Catálogo válvula G80:** passar dimensões, peso e código de pedido do tamanho 3", hoje "sob consulta" e as medidas A (3/4" e 1") e largura (1-1/2" e 2"), marcadas como VALIDAR
 - 🔲 **Manual TM-Smart:** resolver as pendências marcadas como VALIDAR (corrente dos alarmes, logomarca e dados no firmware, nome do aplicativo). Definir a grafia do nome: a membrana diz "TM SMART" e o manual usa "TM-Smart". Trocar a montagem da capa por uma foto real quando houver unidade montada

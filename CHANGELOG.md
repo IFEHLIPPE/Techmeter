@@ -5,7 +5,17 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Alterado
+- `site/`: manuais online em endereço curto por produto (`/tm-el-integrado/` etc.), arquivos comuns em `site/a/`, configurador 3D em `/3d/` e lista de produtos na página inicial. `site/_redirects` leva os endereços antigos `/manual/eletromagnetico/...` para os novos.
+- QR codes e etiquetas do TM-EL agora apontam para `https://techmeter-produtos.pages.dev/<modelo>/`.
+
 ### Adicionado
+- `cerebro/`: pacote para o projeto "Cérebro Techmeter" no Claude, com instruções, guia de marca, produtos e passo a passo.
+- `midia/fotos-produtos/2026-11-tm-smart/tm-smart-nova-*`: imagem do TM-Smart com a membrana nova, sem fundo (original e quadrado 1000 px para sistemas).
+- `documentos/manuais/tm-smart/tm-smart-radar-ligacao-A4.pdf`: folha de ligação TM-Smart + radar (feita no Figma) ajustada para A4, sem mudar o conteúdo, e versão `-impressao` com margem de 6 mm para impressora sem borda infinita.
+- `midia/diagramas/fontes-de-tensao-1920x1080.png`: símbolos de fonte de tensão e bateria redesenhados em 1920×1080.
+- `documentos/manuais/tm-smart/imagens/diagrama-placa.png`: como a placa do TM-Smart funciona (foto com as partes numeradas e caminho do sinal em blocos), gerado por `diagrama_placa.py`.
+- `documentos/manuais/tm-smart/imagens/diagrama-ligacao.png`: diagrama de ligação do TM-Smart com a régua na ordem física da placa (gerado por `diagrama_ligacao.py`).
 - Estrutura inicial do repositório: README, CLAUDE.md, CONTRIBUTING, CHANGELOG, `docs/` e template de PR.
 - `docs/empresa.md` com informações públicas da Techmeter (produtos, serviços, mercados, contato).
 - Projeto GEO (`projetos/geo/`): plano de 90 dias, checklist da semana 1, base com 50 prompts, planilha de registro, checklist de auditoria técnica e modelo da página do piloto de eletromagnético.

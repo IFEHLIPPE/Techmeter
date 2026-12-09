@@ -26,12 +26,13 @@ Ver [`docs/empresa.md`](docs/empresa.md).
 │   └── manual-tecnico/       # Modelo de manual/catálogo Techmeter (gera PDF)
 ├── documentos/
 │   └── manuais/              # Manuais gerados com o modelo
-├── site/                     # Página pública (Cloudflare Pages), gerada por modelos-3d/gerar_site.py
-├── manuais-online/           # Manuais online por QR code (gera páginas em site/manual/)
+├── site/                     # Página pública (Cloudflare Pages): /<produto>/ por QR, /3d/, /a/ (arquivos comuns)
+├── cerebro/                  # Pacote para o projeto "Cérebro Techmeter" no Claude (instruções, marca, produtos)
+├── manuais-online/           # Manuais online por QR code (gera páginas em site/<produto>/)
 │   └── eletromagnetico/desenhos/  # Desenhos-fonte e gerador das figuras do manual
 ├── modelos-3d/               # Modelos 3D interativos de produtos (configurador de cores)
 ├── campanhas/                # Peças de campanha para redes sociais
-├── midia/                    # Fotos de produtos (originais e tratadas) e simulações internas
+├── midia/                    # Fotos de produtos (originais e tratadas), diagramas e simulações internas
 ├── projetos/
 │   └── geo/                  # Projeto GEO — Otimização para Mecanismos Generativos
 │       ├── README.md         # Plano, frentes, KPIs e cronograma de 90 dias
