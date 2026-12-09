@@ -5,6 +5,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Adicionado (vórtex)
+- `manuais-online/vortex/`: manual online do medidor vórtex TMVZ remoto (`/tmvz-remoto/`), reescrito do manual TMVZ 2023, com foto sem fundo, plaqueta, régua de bornes, faixas de vazão e dimensões ANSI/DIN, PDF e QR/etiqueta. Pendências marcadas como VALIDAR.
+- `manuais-online/indice.py`: página inicial com a lista de todos os produtos, por linha.
+- `midia/fotos-produtos/2026-12-vortex-remoto/`: fotos da unidade TMVZ-R-1-5-500-Z-300.
+
 ### Alterado
 - `site/`: manuais online em endereço curto por produto (`/tm-el-integrado/` etc.), arquivos comuns em `site/a/`, configurador 3D em `/3d/` e lista de produtos na página inicial. `site/_redirects` leva os endereços antigos `/manual/eletromagnetico/...` para os novos.
 - QR codes e etiquetas do TM-EL agora apontam para `https://techmeter-produtos.pages.dev/<modelo>/`.

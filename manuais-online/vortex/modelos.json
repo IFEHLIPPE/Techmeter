@@ -1,0 +1,12 @@
+{
+  "url_base": "https://techmeter-produtos.pages.dev",
+  "modelos": [
+    {
+      "slug": "tmvz-remoto",
+      "nome": "TMVZ Vórtex · Conversor remoto",
+      "curto": "TMVZ Remoto",
+      "resumo": "Medidor vórtex flangeado com conversor separado, ligado por cabo. Mede líquidos, gases e vapor, com compensação de pressão.",
+      "foto": "tmvz-remoto.png"
+    }
+  ]
+}
