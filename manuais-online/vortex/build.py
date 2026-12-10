@@ -61,6 +61,7 @@ Um sensor piezoelétrico, que <b>não toca o fluido</b>, conta esses redemoinhos
 <h3>Versão remota</h3>
 <p>No TMVZ remoto o <b>sensor</b> fica na tubulação e o <b>conversor com display</b> fica separado, preso num suporte e ligado ao sensor por cabo.
 É indicado quando o ponto de medição é quente, alto ou de difícil acesso.</p>
+<div class="figs">{fig("tmvz-sensor.png", "Sensor: caixa de ligação na haste, com o transdutor de pressão e o cabo para o conversor.")}{fig("tmvz-conversor.png", "Conversor remoto com display e teclas M, S e Z, no suporte.")}</div>
 <ul>
   <li><b>Sensor:</b> corpo flangeado em aço inox, haste e caixa de ligação, com <b>transdutor de pressão</b> incorporado ao corpo para a compensação.</li>
   <li><b>Conversor remoto:</b> display de cristal líquido e três teclas ({M} {S} {Z}), com suporte para parede ou tubo.</li>
@@ -172,7 +173,7 @@ Na unidade das fotos o transdutor é de <b>0 a 4 MPa</b>. A resistência do circ
 
 def cap_display():
     return f"""
-{fig("tmvz-display.png", "Display e teclas do conversor remoto: M, S e Z, da esquerda para a direita.", "260px")}
+{fig("tmvz-teclas.png", "Display e teclas do conversor remoto: M, S e Z, da esquerda para a direita.", "300px")}
 <p>A <b>linha de cima</b> (6 dígitos) mostra a vazão instantânea. A <b>linha de baixo</b> (8 dígitos) mostra o totalizador.
 Toque rápido em {M} para trocar o que aparece embaixo: frequência, pressão, temperatura, densidade, corrente de saída ou porcentagem da faixa.
 Um ícone ao lado indica qual grandeza está na tela.</p>

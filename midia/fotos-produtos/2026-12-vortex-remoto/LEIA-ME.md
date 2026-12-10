@@ -8,3 +8,8 @@ Dados lidos nas fotos (plaqueta e transdutor):
 - Conversor remoto com display e teclas M, S, Z; suporte de fixação e cabo; prensa-cabo M20×1,5.
 
 Fontes: IMG_3842 (plaqueta), IMG_3844 (transdutor), IMG_3845 (display), IMG_3848 (conjunto completo).
+
+## novas/ (enviadas pelo Felippe em 2026-12-10)
+- `conversor-display.png` e `sensor-tampa.png`: fotos reais já sem fundo. Usadas no manual online.
+- `montagem-conjunto-SIMULACAO.png`: montagem (não é foto real), com fundo xadrez gravado na imagem. As teclas do display
+  aparecem diferentes das reais (M, S, Z). Ainda não usada no manual.
