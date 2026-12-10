@@ -12,4 +12,4 @@ Fontes: IMG_3842 (plaqueta), IMG_3844 (transdutor), IMG_3845 (display), IMG_3848
 ## novas/ (enviadas pelo Felippe em 2026-12-10)
 - `conversor-display.png` e `sensor-tampa.png`: fotos reais já sem fundo. Usadas no manual online.
 - `montagem-conjunto-SIMULACAO.png`: montagem (não é foto real), com fundo xadrez gravado na imagem. As teclas do display
-  aparecem diferentes das reais (M, S, Z). Ainda não usada no manual.
+  aparecem diferentes das reais (M, S, Z). Versão sem fundo (`-sem-fundo.png`, fica melhor sobre fundo claro) usada na capa do manual online por pedido do Felippe em 2026-12-10.
