@@ -33,9 +33,9 @@ def V(txt):
     return f'<span class="validar">VALIDAR: {txt}</span>'
 
 
-def fig(img, legenda, largura=None):
+def fig(img, legenda, largura=None, classe=""):
     w = f' style="width:{largura}"' if largura else ""
-    return (f'<figure class="fig"><a href="../a/img/{img}" target="_blank" title="Abrir a imagem ampliada">'
+    return (f'<figure class="fig {classe}"><a href="../a/img/{img}" target="_blank" title="Abrir a imagem ampliada">'
             f'<img src="../a/img/{img}" alt="{html.escape(legenda)}" loading="lazy"{w}></a><figcaption>{legenda}</figcaption></figure>')
 
 
@@ -173,7 +173,7 @@ Na unidade das fotos o transdutor é de <b>0 a 4 MPa</b>. A resistência do circ
 
 def cap_display():
     return f"""
-{fig("tmvz-teclas.png", "Display e teclas do conversor remoto: M, S e Z, da esquerda para a direita.", "300px")}
+{fig("tmvz-teclas.png", "Display e teclas do conversor remoto: M, S e Z, da esquerda para a direita.", classe="foto-prod")}
 <p>A <b>linha de cima</b> (6 dígitos) mostra a vazão instantânea. A <b>linha de baixo</b> (8 dígitos) mostra o totalizador.
 Toque rápido em {M} para trocar o que aparece embaixo: frequência, pressão, temperatura, densidade, corrente de saída ou porcentagem da faixa.
 Um ícone ao lado indica qual grandeza está na tela.</p>
@@ -346,6 +346,11 @@ def pagina(m, base_url):
 <meta name="theme-color" content="#14204a">
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="../a/estilo.css">
+<style>
+.figs .fig img, .fig.foto-prod img {{ width: 100%; height: 300px; object-fit: contain; border-radius: 8px;
+  background: radial-gradient(ellipse at 50% 40%, #ffffff 0%, #eef3f9 100%); }}
+.fig.foto-prod {{ max-width: 380px; margin-left: auto; margin-right: auto; }}
+</style>
 </head><body>
 <header class="topo"><img src="../a/img/logo-techmeter.png" alt="TechMeter"><div class="t">Manual do produto<small>{html.escape(m['curto'])}</small></div><button type="button" id="ir-indice">Índice</button></header>
 <main class="pagina">
