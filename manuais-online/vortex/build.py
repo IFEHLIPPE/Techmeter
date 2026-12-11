@@ -132,7 +132,7 @@ pressão entre <b>3 e 5 DN</b> e temperatura entre <b>5 e 8 DN</b>.</p>
 
 def cap_ligacoes():
     bornes = tabela(["Borne", "Ligação"], [
-        ["+ / −", f"Alimentação {V('12 a 24 Vcc ou 12 a 32 Vcc: o manual 2023 cita os dois; a caixa desta unidade diz 24 Vcc')}"],
+        ["+ / −", "Alimentação 12 a 24 Vcc"],
         ["⎍", "Saída de pulsos"],
         ["A / B", "RS485 / Modbus"],
         ["I<sub>0</sub>", f"Saída 4-20 mA {V('confirmar a ligação a 2 fios (bornes usados junto com o I0)')}"],
@@ -140,7 +140,7 @@ def cap_ligacoes():
         ["A+ / A−", "Transdutor de pressão: sinal (+ e −)"]], ["cod", None])
     return f"""
 <div class="aviso"><b>Atenção:</b> faça as ligações com a alimentação <b>desligada</b>.</div>
-{fig("tmvz-ligacoes.png", "Ligações do conversor remoto: alimentação, pulsos, RS485 / Modbus, 4-20 mA e transdutor de pressão.")}
+{fig("tmvz-ligacoes-v2.png", "Ligações do conversor remoto: alimentação, pulsos, RS485 / Modbus, 4-20 mA e transdutor de pressão.")}
 <p style="text-align:center;color:var(--soft);font-size:13px">{V("conferir se a ordem da régua é a mesma que o cliente vê ao abrir o conversor remoto")}</p>
 {bornes}
 <h3>Cabo entre sensor e conversor</h3>
