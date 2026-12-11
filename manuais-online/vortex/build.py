@@ -78,7 +78,7 @@ def cap_recebimento():
 </ul>
 <h3>Plaqueta</h3>
 <p>A plaqueta fica na caixa do conversor. Guarde estes dados: são eles que o suporte vai pedir.</p>
-{fig("tmvz-plaqueta.jpg", "Exemplo de plaqueta do TMVZ remoto.")}
+{fig("tmvz-placa.jpg", "Exemplo de plaqueta do TMVZ remoto.")}
 {tabela(["Campo", "O que é", "No exemplo"], [
     ["Model", "Código do modelo", "TMVZ-R-1-5-500-Z-300-Remote Type"],
     ["Measuring Range", "Faixa de vazão ajustada", "30-300 m³/h"],
