@@ -92,9 +92,9 @@ def cap_recebimento():
 
 def cap_instalacao():
     retos = tabela(["O que há antes do medidor", "Trecho reto antes", "Trecho reto depois"], [
-        ["Expansão concêntrica, válvula aberta", "12 DN", "5 DN"],
-        ["Redução concêntrica, válvula aberta", "15 DN", "5 DN"],
-        ["Uma curva de 90°", "20 DN", "5 DN"],
+        ["Expansão concêntrica, válvula aberta", "25 DN", "5 DN"],
+        ["Redução concêntrica, válvula aberta", "25 DN", "5 DN"],
+        ["Uma curva de 90°", "25 DN", "5 DN"],
         ["Duas curvas em S (mesmo plano)", "25 DN", "5 DN"],
         ["Duas curvas em L (planos diferentes)", "40 DN", "5 DN"],
         ["Válvula de controle parcialmente aberta", "50 DN", "5 DN"]], [None, "c", "c"])
@@ -130,17 +130,6 @@ pressão entre <b>3 e 5 DN</b> e temperatura entre <b>5 e 8 DN</b>.</p>
 </ul>"""
 
 
-def regua():
-    """Régua de bornes do conversor, desenhada na ordem da figura do manual 2023."""
-    cel = lambda t: f'<td style="border:2px solid #1d2b4f;padding:8px 4px;text-align:center;font:700 14px Lato;min-width:44px">{t}</td>'
-    l1 = "".join(cel(t) for t in ["+", "−", "⎍", "A", "B"])
-    l2 = "".join(cel(t) for t in ["I+", "I−", "A+", "A−", "I<sub>0</sub>"])
-    return (f'<div style="overflow-x:auto;margin:12px 0"><table style="border-collapse:collapse;margin:auto;background:#fff">'
-            f'<tr>{l1}</tr><tr>{l2}</tr></table></div>'
-            f'<p style="text-align:center;color:var(--soft);font-size:13px">Régua de bornes do conversor. '
-            f'{V("conferir se a ordem é a mesma que o cliente vê ao abrir o conversor remoto")}</p>')
-
-
 def cap_ligacoes():
     bornes = tabela(["Borne", "Ligação"], [
         ["+ / −", f"Alimentação {V('12 a 24 Vcc ou 12 a 32 Vcc: o manual 2023 cita os dois; a caixa desta unidade diz 24 Vcc')}"],
@@ -151,7 +140,8 @@ def cap_ligacoes():
         ["A+ / A−", "Transdutor de pressão: sinal (+ e −)"]], ["cod", None])
     return f"""
 <div class="aviso"><b>Atenção:</b> faça as ligações com a alimentação <b>desligada</b>.</div>
-{regua()}
+{fig("tmvz-ligacoes.png", "Ligações do conversor remoto: alimentação, pulsos, RS485 / Modbus, 4-20 mA e transdutor de pressão.")}
+<p style="text-align:center;color:var(--soft);font-size:13px">{V("conferir se a ordem da régua é a mesma que o cliente vê ao abrir o conversor remoto")}</p>
 {bornes}
 <h3>Cabo entre sensor e conversor</h3>
 <p>{V("confirmar em que bornes do sensor e do conversor remoto entra cada fio do cabo de ligação, e a cor de cada fio")}</p>
