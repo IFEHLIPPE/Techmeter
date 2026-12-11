@@ -72,7 +72,7 @@ Um sensor piezoelétrico, que <b>não toca o fluido</b>, conta esses redemoinhos
 def cap_recebimento():
     return f"""
 <ul>
-  <li>Ao receber, confira se vieram <b>sensor, conversor, suporte e cabo</b> e se não há marcas de batida.</li>
+  <li>Ao receber, confira se vieram <b>sensor, conversor, suporte e cabo</b> e a integridade dos componentes.</li>
   <li>Transporte o medidor na embalagem e <b>evite quedas e batidas</b>: o sensor é sensível e pode perder precisão.</li>
   <li>Não carregue o sensor pela haste nem pelo transdutor de pressão.</li>
 </ul>
@@ -87,7 +87,6 @@ def cap_recebimento():
     ["Nominal Pressure", "Classe de pressão dos flanges", "300# (ANSI 300)"],
     ["Accuracy", "Precisão", "1,0%"],
     ["Date / Serial No.", "Data de fabricação e número de série", "Nov/2025 · 25112324"]], ["cod", None, None])}
-<p>O significado de cada parte do código do modelo: {V("confirmar a tabela de codificação TMVZ (R, 1, 5, 500, Z, 300)")}.</p>
 <div class="nota">O <b>fator K da plaqueta</b> é o da calibração desta unidade e vale mais que o valor de tabela. Não troque esse valor no conversor.</div>"""
 
 
@@ -100,7 +99,7 @@ def cap_instalacao():
         ["Duas curvas em L (planos diferentes)", "40 DN", "5 DN"],
         ["Válvula de controle parcialmente aberta", "50 DN", "5 DN"]], [None, "c", "c"])
     return f"""
-<div class="aviso"><b>Antes de instalar:</b> confira se o fluido, a faixa de vazão, o diâmetro e a classe dos flanges do medidor batem com os da linha.</div>
+<div class="aviso"><b>Antes de instalar:</b> confira se o fluido, a faixa de vazão, o diâmetro e a classe dos flanges do medidor estão em consonância com a aplicação.</div>
 <h3>Posição</h3>
 <ul>
   <li>Pode ser instalado na <b>horizontal</b> ou na <b>vertical</b>. Na vertical com líquido, o fluxo deve ser <b>de baixo para cima</b>, para o tubo ficar sempre cheio.</li>
@@ -109,7 +108,7 @@ def cap_instalacao():
 </ul>
 <h3>Trechos retos</h3>
 <p>O vórtex precisa de fluxo bem formado. Deixe tubo reto, sem válvulas, curvas ou derivações, antes e depois do medidor.
-DN é o diâmetro do tubo: em DN50, 20 DN = 1 metro.</p>
+DN é o diâmetro do tubo.</p>
 {retos}
 <ul>
   <li>Válvula de controle vai <b>depois</b> do medidor, nunca antes.</li>
