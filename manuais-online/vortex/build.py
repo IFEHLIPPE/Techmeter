@@ -140,7 +140,7 @@ def cap_ligacoes():
         ["A+ / A−", "Transdutor de pressão: sinal (+ e −)"]], ["cod", None])
     return f"""
 <div class="aviso"><b>Atenção:</b> faça as ligações com a alimentação <b>desligada</b>.</div>
-{fig("tmvz-ligacoes-v2.png", "Ligações do conversor remoto: alimentação, pulsos, RS485 / Modbus, 4-20 mA e transdutor de pressão.")}
+{fig("tmvz-ligacoes-v3.png", "Ligações do conversor remoto: alimentação, pulsos, RS485 / Modbus, 4-20 mA e transdutor de pressão.")}
 <p style="text-align:center;color:var(--soft);font-size:13px">{V("conferir se a ordem da régua é a mesma que o cliente vê ao abrir o conversor remoto")}</p>
 {bornes}
 <h3>Cabo entre sensor e conversor</h3>
