@@ -138,19 +138,30 @@ def cap_ligacoes():
         ["I<sub>0</sub>", "Saída 4-20 mA isolada"],
         ["I+ / I−", "Transdutor de pressão: alimentação (excitação + e −)"],
         ["A+ / A−", "Transdutor de pressão: sinal (+ e −)"]], ["cod", None])
+    cor = lambda nome, hexa: (f'<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:{hexa};'
+                              f'border:1px solid #8a94a6;vertical-align:-2px;margin-right:6px"></span>{nome}')
+    cabo = tabela(["Fio", "No sensor", "No conversor", "Função"], [
+        [cor("Branco", "#ffffff"), "XT1", "Bloco do sensor", "Sinal do sensor de vórtices"],
+        [cor("Preto", "#111111"), "XT2", "Bloco do sensor", "Sinal do sensor de vórtices"],
+        [cor("Marrom", "#8b4a12"), "PT1", "Bloco Pt", "Sensor de temperatura (PT1000)"],
+        [cor("Roxo", "#9b4dff"), "PT2", "Bloco Pt", "Sensor de temperatura (PT1000)"],
+        [cor("Vermelho", "#ff1a1a"), "I+", "Borne 1 (I+)", "Transdutor de pressão: alimentação +"],
+        [cor("Cinza", "#8c8c8c"), "I−", "Borne 2 (I−)", "Transdutor de pressão: alimentação −"],
+        [cor("Laranja", "#ff8a00"), "A+", "Borne 3 (A+)", "Transdutor de pressão: sinal +"],
+        [cor("Azul", "#1f6fd9"), "A−", "Borne 4 (A−)", "Transdutor de pressão: sinal −"]])
     return f"""
 <div class="aviso"><b>Atenção:</b> faça as ligações com a alimentação <b>desligada</b>.</div>
 {fig("tmvz-ligacoes-v3.png", "Ligações do conversor remoto: alimentação, pulsos, RS485 / Modbus, 4-20 mA e transdutor de pressão.")}
-<p style="text-align:center;color:var(--soft);font-size:13px">{V("conferir se a ordem da régua é a mesma que o cliente vê ao abrir o conversor remoto")}</p>
 {bornes}
 <h3>Cabo entre sensor e conversor</h3>
-<p>{V("confirmar em que bornes do sensor e do conversor remoto entra cada fio do cabo de ligação, e a cor de cada fio")}</p>
+<p>O cabo tem 8 fios coloridos. Cada cor sai de um borne da caixa de ligação do sensor e entra no borne correspondente do conversor.</p>
+{fig("tmvz-cabo-cores.png", "Cores do cabo: à esquerda, a caixa de ligação do sensor; à direita, o conversor remoto.")}
+{cabo}
 <h3>Transdutor de pressão</h3>
 <p>O transdutor de pressão é ligado nos bornes <b>I+ / I−</b> (alimentação) e <b>A+ / A−</b> (sinal).
 Na unidade das fotos o transdutor é de <b>0 a 4 MPa</b>. A resistência do circuito do sensor deve ficar entre 3 e 6 kΩ.</p>
 <h3>Sensor de temperatura (opcional)</h3>
-<p>Para compensação automática de temperatura, use um <b>PT1000 a 2 fios</b> ligado nos bornes <b>T+ e T−</b> da placa.
-{V("confirmar a posição dos bornes T+ / T− no conversor remoto")}</p>
+<p>Para compensação automática de temperatura, o medidor usa um <b>PT1000 a 2 fios</b>. No cabo, ele vem pelos fios <b>marrom e roxo</b> (PT1 e PT2 no sensor), ligados no bloco <b>Pt</b> do conversor.</p>
 <h3>Saídas</h3>
 <ul>
   <li><b>4-20 mA a 2 fios</b>, isolada. Carga máxima de 500 Ω.</li>
