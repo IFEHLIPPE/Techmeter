@@ -173,7 +173,7 @@ Na unidade das fotos o transdutor é de <b>0 a 4 MPa</b>. A resistência do circ
 
 def cap_display():
     return f"""
-{fig("tmvz-teclas.png", "Display e teclas do conversor remoto: M, S e Z, da esquerda para a direita.", classe="foto-prod")}
+{fig("tmvz-visor.png", "Display e teclas do conversor remoto: M, S e Z, da esquerda para a direita.", classe="foto-prod")}
 <p>A <b>linha de cima</b> (6 dígitos) mostra a vazão instantânea. A <b>linha de baixo</b> (8 dígitos) mostra o totalizador.
 Toque rápido em {M} para trocar o que aparece embaixo: frequência, pressão, temperatura, densidade, corrente de saída ou porcentagem da faixa.
 Um ícone ao lado indica qual grandeza está na tela.</p>
