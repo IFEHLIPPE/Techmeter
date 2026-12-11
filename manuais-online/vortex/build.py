@@ -135,7 +135,7 @@ def cap_ligacoes():
         ["+ / −", "Alimentação 12 a 24 Vcc"],
         ["⎍", "Saída de pulsos"],
         ["A / B", "RS485 / Modbus"],
-        ["I<sub>0</sub>", f"Saída 4-20 mA {V('confirmar a ligação a 2 fios (bornes usados junto com o I0)')}"],
+        ["I<sub>0</sub>", "Saída 4-20 mA isolada"],
         ["I+ / I−", "Transdutor de pressão: alimentação (excitação + e −)"],
         ["A+ / A−", "Transdutor de pressão: sinal (+ e −)"]], ["cod", None])
     return f"""
