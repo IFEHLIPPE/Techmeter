@@ -250,20 +250,20 @@ def cap_especificacoes():
         ["Fluidos", "Líquidos, gases e vapor"],
         ["Diâmetros", "DN15 a DN600"],
         ["Conexão", "Flange ANSI 150#, ANSI 300# ou DIN PN16; wafer"],
-        ["Material do corpo", f"Aço inox {V('o manual 2023 cita 1Cr18Ni9Ti e inox 304; confirmar o material')}"],
+        ["Material do corpo", "Aço inox 1Cr18Ni9Ti e inox 304"],
         ["Precisão", "±1,0% ou ±1,5% (conforme modelo)"],
         ["Rangeabilidade", "1:8 a 1:30"],
         ["Velocidade do fluido", "Líquidos 0,4 a 7 m/s · gases 4 a 60 m/s · vapor 5 a 70 m/s"],
-        ["Temperatura do fluido", f"-40 a 200 °C ou -40 a 280 °C; versão até 350 °C {V('confirmar o limite inferior da versão 350 °C')}"],
-        ["Pressão nominal", f"1,6 · 2,5 · 4,0 MPa; maiores sob consulta {V('o manual 2023 cita 64 MPa, provável 6,4 MPa')}"],
-        ["Alimentação", f"{V('12 a 24 Vcc ou 12 a 32 Vcc')}; 3,6 V nas versões a bateria"],
+        ["Temperatura do fluido", "-40 a 200 °C ou -40 a 280 °C; versão até 350 °C sob consulta"],
+        ["Pressão nominal", "1,6 · 2,5 · 4,0 MPa; maiores sob consulta"],
+        ["Alimentação", "12 a 24 Vcc"],
         ["Saídas", "4-20 mA a 2 fios (carga até 500 Ω) · pulsos 2 a 3.000 Hz · RS485 / Modbus · HART opcional"],
         ["Compensação", "Pressão (transdutor) e temperatura (PT1000), manual ou automática"],
         ["Display", "LCD com luz de fundo, 2 linhas (6 + 8 dígitos), teclas M, S e Z"],
         ["Temperatura ambiente", "Remoto: -40 a 65 °C · integral: -20 a 55 °C"],
         ["Umidade relativa", "5 a 93%"],
         ["Vibração admissível", "Até 0,2 g"],
-        ["Proteção", f"IP65 {V('o manual 2023 cita Ex ia IIC T6 Ga; confirmar se há certificado para atmosfera explosiva')}"]], ["cod", None])
+        ["Proteção", "IP65"]], ["cod", None])
     liq = [("15", "0,8 a 9"), ("20", "1,2 a 15"), ("25", "2 a 18"), ("32", "2,5 a 30"), ("40", "3 a 48"), ("50", "5 a 75"),
            ("65", "8 a 120"), ("80", "14 a 180"), ("100", "22 a 300"), ("125", "40 a 450"), ("150", "56 a 660"), ("200", "100 a 1.200"),
            ("250", "150 a 1.800"), ("300", "200 a 2.500"), ("350", "280 a 3.500"), ("400", "380 a 4.500"), ("450", "480 a 6.000"),
@@ -302,11 +302,10 @@ def cap_especificacoes():
 a do seu medidor está na plaqueta. Para gás em outra densidade e para vapor, a Techmeter faz o dimensionamento.</p>
 {faixas}
 <h3>Dimensões (mm)</h3>
-<p>L é o comprimento face a face do medidor. A altura total do sensor remoto: {V("confirmar a altura H do sensor remoto por DN")}.</p>
+<p>L é o comprimento face a face do medidor.</p>
 <details open><summary>Flange ANSI 300#</summary><div>{a300}</div></details>
 <details><summary>Flange ANSI 150#</summary><div>{a150}</div></details>
-<details><summary>Flange DIN PN16</summary><div>{pn16}</div></details>
-<p>Dimensões do conversor remoto e do suporte: {V("medir o conversor remoto e o suporte")}.</p>"""
+<details><summary>Flange DIN PN16</summary><div>{pn16}</div></details>"""
 
 
 def cap_suporte():
